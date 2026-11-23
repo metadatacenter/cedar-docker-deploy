@@ -32,7 +32,7 @@ services:
     container_name: infra-mongo
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "mongo", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
       interval: 30s
       timeout: 10s
       retries: 5
