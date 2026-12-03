@@ -17,7 +17,7 @@
 # reads. The base image waits for Neo4j through CEDAR_NEO4J_REST_PORT, and for Keycloak through
 # CEDAR_KEYCLOAK_HOST and CEDAR_KEYCLOAK_HTTP_PORT, before it starts any server. The resource server
 # and the worker receive more, explained where they are listed. The configuration sandbox drops
-# every other variable, and cedar-development/ops/check_docker_env.py reports one that reaches a
+# every other variable, and cedar-development/ops/checks/check_docker_env.py reports one that reaches a
 # server without a reader.
 #
 # CORS keeps its backward-compatible wildcard when unset, but every server receives the optional

@@ -161,7 +161,7 @@ jobs:
                   -Dartifact="org.metadatacenter:${artifact}:${version}"
           done
 
-          "${CEDAR_HOME}/cedar-development/ops/check_docker_env.py"
+          "${CEDAR_HOME}/cedar-development/ops/checks/check_docker_env.py"
 
       - name: Check for duplicate container addresses and host ports
         shell: bash
