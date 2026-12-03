@@ -43,7 +43,7 @@ Run it only after the Template Editor, Workspace, and Designer applications are 
 
 ```bash
 cd "$CEDAR_HOME/cedar-development"
-./ops/cedar-services.sh start frontend workspace designer
+./ops/runtime/cedar-services.sh start frontend workspace designer
 
 cd "$CEDAR_HOME/cedar-docker-deploy/cedar-frontend"
 ./rehearse-routing-switch.sh
