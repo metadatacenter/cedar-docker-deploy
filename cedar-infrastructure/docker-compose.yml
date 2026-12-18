@@ -97,9 +97,8 @@ services:
       - discovery.type=single-node
       - cluster.name=opensearch_cedar
       - plugins.security.disabled=true
-      # OpenSearch 2.19.1 keeps request statistics by phase and has no phase for creating a point in
-      # time. Each one a deep search opens therefore logs two stack traces, which fills the log.
-      # Nothing in CEDAR reads those statistics.
+      # Keep statistics off for older trains that log CREATE_PIT warnings on deep searches.
+      # OpenSearch 2.19.9 also works with the default enabled.
       - search.request_stats_enabled=false
 
   neo4j:
