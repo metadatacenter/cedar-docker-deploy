@@ -34,6 +34,7 @@
 services:
   server-user:
     container_name: server-user
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9105/healthcheck || exit 1"]
@@ -74,6 +75,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-group:
     container_name: server-group
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9109/healthcheck || exit 1"]
@@ -118,6 +120,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-artifact:
     container_name: server-artifact
+    mem_limit: 1g
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9101/healthcheck || exit 1"]
@@ -171,6 +174,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-worker:
     container_name: server-worker
+    mem_limit: 1g
     depends_on:
       server-resource:
         condition: service_started
@@ -233,6 +237,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-terminology:
     container_name: server-terminology
+    mem_limit: 1536m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9104/healthcheck || exit 1"]
@@ -292,6 +297,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-repo:
     container_name: server-repo
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9102/healthcheck || exit 1"]
@@ -337,6 +343,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-resource:
     container_name: server-resource
+    mem_limit: 2g
     depends_on:
       server-artifact:
         condition: service_started
@@ -404,6 +411,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-messaging:
     container_name: server-messaging
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9112/healthcheck || exit 1"]
@@ -457,6 +465,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-openview:
     container_name: server-openview
+    mem_limit: 768m
     depends_on:
       server-resource:
         condition: service_started
@@ -507,6 +516,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-monitor:
     container_name: server-monitor
+    mem_limit: 768m
     depends_on:
       server-resource:
         condition: service_started
@@ -594,6 +604,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-bridge:
     container_name: server-bridge
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9115/healthcheck || exit 1"]
