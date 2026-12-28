@@ -257,6 +257,9 @@ services:
       # tens of gigabytes that would be absurd to copy into a volume. A bind mount is right here for
       # the same reason it is right for the static content nginx serves, and read-only says so.
       - ${CEDAR_HOME}/cedar-term:/cedar/term:ro
+      # Shadow picker selection telemetry writes to its own SQLite database; keep it in a dedicated
+      # writable volume so /cedar/term stays strictly read-only.
+      - terminology_data:/cedar/terminology-data
       - cedar_ca:/cedar/ca
     environment:
       - CEDAR_HOST
@@ -287,6 +290,7 @@ services:
         -DterminologyStore.localOntologies=${CEDAR_TERMINOLOGY_LOCAL_ONTOLOGIES}
         -DterminologyStore.localRootsOntologies=${CEDAR_TERMINOLOGY_LOCAL_ROOTS_ONTOLOGIES}
         -DterminologyStore.localOnly=${CEDAR_TERMINOLOGY_LOCAL_ONLY}
+        -DterminologyStore.telemetryPath=/cedar/terminology-data/telemetry.sqlite
       - CEDAR_TEST_USER1_ID
     # Every server verifies bearer tokens against the realm at auth.<host>, so every server needs
     # that name to reach whichever nginx is actually serving 443 — the container on cedarnet, or the
@@ -689,6 +693,8 @@ volumes:
     name: log_artifact
   log_terminology:
     name: log_terminology
+  terminology_data:
+    name: terminology_data
   log_user:
     name: log_user
   log_worker:
