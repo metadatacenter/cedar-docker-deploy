@@ -34,6 +34,7 @@
 services:
   server-user:
     container_name: server-user
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9105/healthcheck || exit 1"]
@@ -74,6 +75,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-group:
     container_name: server-group
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9109/healthcheck || exit 1"]
@@ -118,6 +120,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-artifact:
     container_name: server-artifact
+    mem_limit: 1g
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9101/healthcheck || exit 1"]
@@ -171,6 +174,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-worker:
     container_name: server-worker
+    mem_limit: 1g
     depends_on:
       server-resource:
         condition: service_started
@@ -233,6 +237,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-terminology:
     container_name: server-terminology
+    mem_limit: 1536m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9104/healthcheck || exit 1"]
@@ -252,6 +257,9 @@ services:
       # tens of gigabytes that would be absurd to copy into a volume. A bind mount is right here for
       # the same reason it is right for the static content nginx serves, and read-only says so.
       - ${CEDAR_HOME}/cedar-term:/cedar/term:ro
+      # Shadow picker selection telemetry writes to its own SQLite database; keep it in a dedicated
+      # writable volume so /cedar/term stays strictly read-only.
+      - terminology_data:/cedar/terminology-data
       - cedar_ca:/cedar/ca
     environment:
       - CEDAR_HOST
@@ -282,6 +290,7 @@ services:
         -DterminologyStore.localOntologies=${CEDAR_TERMINOLOGY_LOCAL_ONTOLOGIES}
         -DterminologyStore.localRootsOntologies=${CEDAR_TERMINOLOGY_LOCAL_ROOTS_ONTOLOGIES}
         -DterminologyStore.localOnly=${CEDAR_TERMINOLOGY_LOCAL_ONLY}
+        -DterminologyStore.telemetryPath=/cedar/terminology-data/telemetry.sqlite
       - CEDAR_TEST_USER1_ID
     # Every server verifies bearer tokens against the realm at auth.<host>, so every server needs
     # that name to reach whichever nginx is actually serving 443 — the container on cedarnet, or the
@@ -292,6 +301,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-repo:
     container_name: server-repo
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9102/healthcheck || exit 1"]
@@ -337,6 +347,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-resource:
     container_name: server-resource
+    mem_limit: 2g
     depends_on:
       server-artifact:
         condition: service_started
@@ -386,7 +397,6 @@ services:
       - CEDAR_TERMINOLOGY_SERVER_HOST
       - CEDAR_TERMINOLOGY_HTTP_PORT
       - CEDAR_ARTIFACT_HTTP_PORT
-      - CEDAR_CADSR_ONTOLOGIES_FOLDER
       - CEDAR_TRUSTED_FOLDERS
       - CEDAR_TEST_USER1_ID
       - CEDAR_TEST_USER2_ID
@@ -405,6 +415,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-messaging:
     container_name: server-messaging
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9112/healthcheck || exit 1"]
@@ -458,6 +469,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-openview:
     container_name: server-openview
+    mem_limit: 768m
     depends_on:
       server-resource:
         condition: service_started
@@ -508,6 +520,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-monitor:
     container_name: server-monitor
+    mem_limit: 768m
     depends_on:
       server-resource:
         condition: service_started
@@ -595,6 +608,7 @@ services:
       - "auth.${CEDAR_HOST}:${CEDAR_AUTH_HOST_TARGET}"
   server-bridge:
     container_name: server-bridge
+    mem_limit: 768m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9115/healthcheck || exit 1"]
@@ -679,6 +693,8 @@ volumes:
     name: log_artifact
   log_terminology:
     name: log_terminology
+  terminology_data:
+    name: terminology_data
   log_user:
     name: log_user
   log_worker:

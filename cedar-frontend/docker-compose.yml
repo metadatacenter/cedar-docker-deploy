@@ -6,6 +6,8 @@
 services:
   frontend-main:
     container_name: frontend-main
+    # Startup runs gulp before exec'ing nginx.
+    mem_limit: 512m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:4200/ || exit 1"]
@@ -25,6 +27,7 @@ services:
       - CEDAR_HOST
   frontend-content:
     container_name: frontend-content
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:4240/ || exit 1"]
@@ -42,6 +45,7 @@ services:
       - log_frontend_content:/log
   frontend-openview:
     container_name: frontend-openview
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:4220/ || exit 1"]
@@ -61,6 +65,7 @@ services:
       - CEDAR_HOST
   frontend-monitoring:
     container_name: frontend-monitoring
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:4300/ || exit 1"]
@@ -80,6 +85,7 @@ services:
       - CEDAR_HOST
   frontend-bridging:
     container_name: frontend-bridging
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost:4340/ || exit 1"]
@@ -100,6 +106,8 @@ services:
 
   frontend-workspace:
     container_name: frontend-workspace
+    # Startup runs `npm run build:deployment` (Angular CLI + esbuild) before exec'ing nginx.
+    mem_limit: 2g
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:4201/config/version.js >/dev/null || exit 1"]
@@ -122,6 +130,7 @@ services:
 
   frontend-template-designer:
     container_name: frontend-template-designer
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:4202/config/version.js >/dev/null || exit 1"]

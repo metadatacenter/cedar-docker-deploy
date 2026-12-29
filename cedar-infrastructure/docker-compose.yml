@@ -8,6 +8,7 @@
 services:
   mysql:
     container_name: infra-mysql
+    mem_limit: 1g
     restart: unless-stopped
     healthcheck:
       # /healthcheck.sh came with Oracle's abandoned mysql/mysql-server image; the Docker Official
@@ -30,6 +31,7 @@ services:
 
   mongo:
     container_name: infra-mongo
+    mem_limit: 1536m
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
@@ -56,6 +58,7 @@ services:
 
   redis-persistent:
     container_name: infra-redis-persistent
+    mem_limit: 1g
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -77,6 +80,7 @@ services:
 
   opensearch:
     container_name: infra-opensearch
+    mem_limit: 2560m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
@@ -100,9 +104,11 @@ services:
       # Keep statistics off for older trains that log CREATE_PIT warnings on deep searches.
       # OpenSearch 2.19.9 also works with the default enabled.
       - search.request_stats_enabled=false
+      - OPENSEARCH_JAVA_OPTS=${OPENSEARCH_JAVA_OPTS:--Xms1g -Xmx1g}
 
   neo4j:
     container_name: infra-neo4j
+    mem_limit: 2g
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "wget -q --spider http://localhost:7474 || exit 1"]
@@ -126,9 +132,13 @@ services:
       - CEDAR_NEO4J_USER_PASSWORD
       - CEDAR_HOST
       - CEDAR_ADMIN_USER_API_KEY
+      - NEO4J_server_memory_heap_initial__size=512m
+      - NEO4J_server_memory_heap_max__size=1g
+      - NEO4J_server_memory_pagecache_size=512m
 
   keycloak:
     container_name: infra-keycloak
+    mem_limit: 1536m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://127.0.0.1:9000/health/ready || exit 1"]
@@ -160,9 +170,11 @@ services:
       - CEDAR_RESOURCE_HTTP_PORT
       - CEDAR_KEYCLOAK_HTTP_PORT
       - CEDAR_KEYCLOAK_HTTPS_PORT
+      - JAVA_OPTS_APPEND=${KEYCLOAK_JAVA_OPTS_APPEND:--Xms256m -Xmx768m}
 
   nginx:
     container_name: infra-nginx
+    mem_limit: 256m
     restart: unless-stopped
     healthcheck:
       test: ["CMD-SHELL", "curl -s -o /dev/null http://localhost/ || exit 1"]

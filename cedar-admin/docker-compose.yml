@@ -6,6 +6,7 @@
 services:
   redis-commander:
     container_name: admin-redis-commander
+    mem_limit: 256m
     restart: unless-stopped
     image: "${CEDAR_IMAGE_PREFIX}/cedar-admin-redis-commander:${CEDAR_DOCKER_VERSION}"
     networks:
@@ -19,6 +20,7 @@ services:
 
   kibana:
     container_name: admin-kibana
+    mem_limit: 1g
     restart: unless-stopped
     image: "${CEDAR_IMAGE_PREFIX}/cedar-admin-kibana:${CEDAR_DOCKER_VERSION}"
     networks:
@@ -32,6 +34,7 @@ services:
 
   phpmyadmin:
     container_name: admin-phpmyadmin
+    mem_limit: 256m
     restart: unless-stopped
     image: "${CEDAR_IMAGE_PREFIX}/cedar-admin-phpmyadmin:${CEDAR_DOCKER_VERSION}"
     networks:
@@ -43,6 +46,7 @@ services:
 
   admin-tool:
     container_name: admin-tool
+    mem_limit: 1g
     restart: unless-stopped
     image: "${CEDAR_IMAGE_PREFIX}/cedar-admin-tool:${CEDAR_DOCKER_VERSION}"
     networks:
