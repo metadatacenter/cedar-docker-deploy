@@ -11,7 +11,7 @@ services:
     entrypoint: ["nginx", "-g", "daemon off;"]
     command: []
     ports:
-      - "${CEDAR_ROUTING_REHEARSAL_PORT:-4280}:80"
+      - "${CEDAR_ROUTING_REHEARSAL_PORT:-4280}:8080"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
@@ -19,7 +19,7 @@ services:
       # infrastructure image cannot participate in this routing table.
       - ./nginx/routing-rehearsal/split:/etc/nginx/conf.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost/require-config.js >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/dashboard >/dev/null || exit 1"]
       interval: 2s
       timeout: 2s
       retries: 15
@@ -32,13 +32,13 @@ services:
     entrypoint: ["nginx", "-g", "daemon off;"]
     command: []
     ports:
-      - "${CEDAR_DESIGNER_REHEARSAL_PORT:-4282}:80"
+      - "${CEDAR_DESIGNER_REHEARSAL_PORT:-4282}:8080"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
       - ./nginx/routing-rehearsal/designer:/etc/nginx/conf.d:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -fsS http://localhost/require-config.js >/dev/null || exit 1"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:8080/scripts/host.mjs >/dev/null || exit 1"]
       interval: 2s
       timeout: 2s
       retries: 15
