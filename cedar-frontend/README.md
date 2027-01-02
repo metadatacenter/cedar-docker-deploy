@@ -35,15 +35,15 @@ container runtime relationship.
 The two `docker-compose.routing-rehearsal*.yml` files and `rehearse-routing-switch.sh` are a focused
 developer test, not an installation path. They place disposable nginx gateways in front of three
 already-running frontend applications and prove that a complete routing-table replacement can be
-rolled back without rebuilding or restarting an application. The applications may be native Gulp
-servers or local containers; the rehearsal does not configure TLS, authentication, Keycloak, or
-public deployment hostnames.
+rolled back without rebuilding or restarting an application. The applications may be native
+development servers or local containers; the rehearsal does not configure TLS, authentication,
+Keycloak, or public deployment hostnames.
 
 Run it only after the Template Editor, Workspace, and Designer applications are available:
 
 ```bash
-cd "$CEDAR_HOME/cedar-development"
-./ops/runtime/cedar-services.sh start frontend workspace designer
+cedarcli native start frontend main
+cedarcli native start frontend split-frontends
 
 cd "$CEDAR_HOME/cedar-docker-deploy/cedar-frontend"
 ./rehearse-routing-switch.sh
